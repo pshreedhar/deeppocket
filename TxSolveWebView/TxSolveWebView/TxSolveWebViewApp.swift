@@ -38,7 +38,11 @@ struct WebContainer: UIViewRepresentable {
         webView.uiDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
         webView.scrollView.contentInsetAdjustmentBehavior = .never
-        webView.isInspectable = true
+        
+        if #available(iOS 16.4, *) {
+            webView.isInspectable = true
+        }
+        
         webView.load(URLRequest(url: startURL, cachePolicy: .useProtocolCachePolicy,
                                 timeoutInterval: 60))
         context.coordinator.webView = webView
@@ -47,6 +51,7 @@ struct WebContainer: UIViewRepresentable {
 
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 
+    @MainActor
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate,
                             UIDocumentPickerDelegate, WKDownloadDelegate {
         weak var webView: WKWebView?
@@ -65,7 +70,7 @@ struct WebContainer: UIViewRepresentable {
 
         // Keep web links inside the app; hand off phone, mail, maps and other app schemes.
         func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
-                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+                     decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
             guard let url = navigationAction.request.url else {
                 decisionHandler(.cancel); return
             }
@@ -80,7 +85,7 @@ struct WebContainer: UIViewRepresentable {
         // JavaScript alert / confirm / prompt support.
         func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
                      initiatedByFrame frame: WKFrameInfo,
-                     completionHandler: @escaping () -> Void) {
+                     completionHandler: @escaping @MainActor () -> Void) {
             presentAlert(title: "Website", message: message, actions: [
                 UIAlertAction(title: "OK", style: .default) { _ in completionHandler() }
             ])
@@ -88,7 +93,7 @@ struct WebContainer: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
                      initiatedByFrame frame: WKFrameInfo,
-                     completionHandler: @escaping (Bool) -> Void) {
+                     completionHandler: @escaping @MainActor (Bool) -> Void) {
             presentAlert(title: "Website", message: message, actions: [
                 UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) },
                 UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) }
@@ -97,7 +102,7 @@ struct WebContainer: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String,
                      defaultText: String?, initiatedByFrame frame: WKFrameInfo,
-                     completionHandler: @escaping (String?) -> Void) {
+                     completionHandler: @escaping @MainActor (String?) -> Void) {
             let alert = UIAlertController(title: "Website", message: prompt, preferredStyle: .alert)
             alert.addTextField { $0.text = defaultText }
             alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(nil) })
@@ -110,7 +115,7 @@ struct WebContainer: UIViewRepresentable {
         // HTML file inputs: allow selecting files from Files and supported providers.
         func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
                      initiatedByFrame frame: WKFrameInfo,
-                     completionHandler: @escaping ([URL]?) -> Void) {
+                     completionHandler: @escaping @MainActor ([URL]?) -> Void) {
             fileCompletion = completionHandler
             let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item],
                                                          asCopy: true)
@@ -143,7 +148,7 @@ struct WebContainer: UIViewRepresentable {
 
         func download(_ download: WKDownload, decideDestinationUsing response: URLResponse,
                       suggestedFilename: String,
-                      completionHandler: @escaping (URL?) -> Void) {
+                      completionHandler: @escaping @MainActor (URL?) -> Void) {
             let destination = FileManager.default.urls(for: .documentDirectory,
                                                         in: .userDomainMask)[0]
                 .appendingPathComponent(suggestedFilename)
