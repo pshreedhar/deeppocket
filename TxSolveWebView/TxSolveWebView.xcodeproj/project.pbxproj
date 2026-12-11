@@ -1,0 +1,28 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  A001 = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600;}; buildConfigurationList = A002; compatibilityVersion = "Xcode 14.0"; mainGroup = A003; productRefGroup = A004; projectDirPath = ""; projectRoot = ""; targets = (A005,);};
+  A002 = {isa = XCConfigurationList; buildConfigurations = (A006,A007,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A003 = {isa = PBXGroup; children = (A008,A009,A010,); sourceTree = "<group>";};
+  A004 = {isa = PBXGroup; children = (A011,); name = Products; sourceTree = "<group>";};
+  A005 = {isa = PBXNativeTarget; buildConfigurationList = A012; buildPhases = (A013,A014,A015,); buildRules = (); dependencies = (); name = TxSolveWebView; productName = TxSolveWebView; productReference = A011; productType = "com.apple.product-type.application";};
+  A006 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug;};
+  A007 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release;};
+  A008 = {isa = PBXGroup; children = (A016,); path = TxSolveWebView; sourceTree = "<group>";};
+  A009 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+  A010 = {isa = PBXGroup; children = (); name = Frameworks; sourceTree = "<group>";};
+  A011 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TxSolveWebView.app; sourceTree = BUILT_PRODUCTS_DIR;};
+  A012 = {isa = XCConfigurationList; buildConfigurations = (A017,A018,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A013 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A019,); runOnlyForDeploymentPostprocessing = 0;};
+  A014 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A015 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A016 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TxSolveWebViewApp.swift; sourceTree = "<group>";};
+  A017 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = TxSolveWebView/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.txsolve.testdp; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 15.0; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic;}; name = Debug;};
+  A018 = {isa = XCBuildConfiguration; buildSettings = {GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = TxSolveWebView/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.txsolve.testdp; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 15.0; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic;}; name = Release;};
+  A019 = {isa = PBXBuildFile; fileRef = A016;};
+ };
+ rootObject = A001;
+}

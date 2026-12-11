@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key><string>TxSolve</string>
+    <key>CFBundleIdentifier</key><string>com.txsolve.testdp</string>
+    <key>CFBundleName</key><string>TxSolve</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>LSRequiresIPhoneOS</key><true/>
+    <key>UILaunchScreen</key><dict/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+    <key>NSCameraUsageDescription</key><string>TxSolve webpages may request camera access for supported features.</string>
+    <key>NSMicrophoneUsageDescription</key><string>TxSolve webpages may request microphone access for supported features.</string>
+    <key>NSPhotoLibraryUsageDescription</key><string>TxSolve webpages may let you select photos or files to upload.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key><string>TxSolve may save supported content to your photo library when requested.</string>
+    <key>NSLocationWhenInUseUsageDescription</key><string>TxSolve webpages may request your location for location-based features.</string>
+</dict>
+</plist>
