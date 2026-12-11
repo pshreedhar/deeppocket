@@ -5,22 +5,28 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Build Unsigned App
         run: |
-          xcodebuild -project TxSolveWebView.xcodeproj \
+          xcodebuild -project TxSolveWebView/TxSolveWebView.xcodeproj \
             -scheme TxSolveWebView \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
+
       - name: Package IPA
         run: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/*.app Payload/
-          zip -r App.ipa Payload
+          zip -r TxSolveWebView.ipa Payload
+
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Unsigned-IPA
-          path: App.ipa
+          name: TxSolveWebView-Unsigned-IPA
+          path: TxSolveWebView.ipa
