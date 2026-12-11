@@ -113,6 +113,7 @@ struct WebContainer: UIViewRepresentable {
         }
 
         // HTML file inputs: allow selecting files from Files and supported providers.
+        @available(iOS 18.4, *)
         func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
                      initiatedByFrame frame: WKFrameInfo,
                      completionHandler: @escaping @MainActor ([URL]?) -> Void) {
